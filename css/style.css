@@ -356,6 +356,38 @@ h1,h2,h3,h4{font-family:var(--ff-head); color:var(--blue-900); line-height:1.2;}
 .form-group input, .form-group textarea{}
 .form-note{font-size:13.5px; color:var(--blue-700); margin-top:12px; min-height:16px; font-weight:600;}
 
+/* ===== Enquiry popup ===== */
+.enquiry-dialog{
+  width:min(440px, calc(100% - 32px)); max-width:none; max-height:calc(100vh - 32px);
+  margin:auto; padding:28px; border:0; border-radius:18px; color:var(--ink);
+  background:#fff; box-shadow:0 24px 70px rgba(0,0,0,.24); overflow-y:auto;
+}
+.enquiry-dialog::backdrop{background:rgba(12,24,38,.62); backdrop-filter:blur(3px);}
+.enquiry-dialog-header{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:22px;}
+.enquiry-dialog-header h2{font-size:24px; margin-bottom:6px;}
+.enquiry-dialog-header p{font-size:13px; color:var(--ink-soft);}
+.enquiry-close{
+  width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center;
+  border:0; border-radius:50%; background:var(--blue-50); color:var(--blue-900);
+  font-size:17px; cursor:pointer;
+}
+.enquiry-close:hover{background:var(--blue-100);}
+.enquiry-form .form-group{margin-bottom:14px;}
+.enquiry-form .form-group input{
+  display:block; width:100%; padding:13px 14px; border:1.5px solid var(--border);
+  border-radius:10px; font:inherit; font-size:14px; color:var(--ink); background:#fff;
+}
+.enquiry-form .form-group input:focus{outline:2px solid rgba(31,127,209,.2); border-color:var(--blue-500);}
+.enquiry-form .form-group input::placeholder{color:var(--ink-soft); opacity:1;}
+.enquiry-submit{
+  width:100%; display:flex; align-items:center; justify-content:center; gap:9px;
+  padding:13px 18px; border:0; border-radius:10px;
+  background:linear-gradient(135deg, var(--blue-600), var(--blue-800));
+  color:#fff; font:600 15px var(--ff-body); cursor:pointer; transition:background .2s ease;
+}
+.enquiry-submit:hover{background:linear-gradient(135deg, var(--blue-700), var(--blue-900));}
+.enquiry-close:focus-visible, .enquiry-submit:focus-visible{outline:3px solid var(--blue-400); outline-offset:3px;}
+
 /* ===== Footer ===== */
 .site-footer{background:var(--blue-900); color:#cfe4f7; padding:70px 0 0;}
 .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,.1);}

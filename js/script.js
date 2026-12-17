@@ -4,6 +4,19 @@ window.addEventListener('load', () => {
   setTimeout(() => pre.classList.add('hide'), 300);
 });
 
+// Show the CRM enquiry form on each full page load
+const enquiryDialog = document.getElementById('enquiryDialog');
+if (enquiryDialog) {
+  const enquiryClose = document.getElementById('enquiryClose');
+  window.addEventListener('load', () => {
+    window.setTimeout(() => enquiryDialog.showModal(), 600);
+  });
+  enquiryClose.addEventListener('click', () => enquiryDialog.close());
+  enquiryDialog.addEventListener('click', (event) => {
+    if (event.target === enquiryDialog) enquiryDialog.close();
+  });
+}
+
 // Current year
 document.getElementById('year').textContent = new Date().getFullYear();
 
